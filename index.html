@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agro Forte e Sustentável</title>
+    <style>
+        /* PALETA DE CORES E CONFIGURAÇÕES GERAIS */
+        :root {
+            --azul-principal: #0F4C81;   /* Azul Confiança */
+            --azul-escuro: #0A3356;      /* Azul Profundo */
+            --verde-sustentavel: #2E7D32;/* Verde Ecológico */
+            --fundo-leve: #F4F7F6;       /* Cinza Claro/Claro Climatizado */
+            --texto-escuro: #212121;     /* Grafite Escuro para Leitura */
+            --branco: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--fundo-leve);
+            color: var(--texto-escuro);
+            font-size: 18px; /* Fontes grandes para fácil leitura */
+            line-height: 1.6;
+        }
+
+        /* PARTE 1: MENU DE NAVEGAÇÃO */
+        .header {
+            background-color: var(--azul-principal);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .logo {
+            color: var(--branco);
+            font-size: 24px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #81C784; /* Detalhe verde claro */
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-link {
+            color: var(--branco);
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: #81C784;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .menu-toggle .bar {
+            width: 30px;
+            height: 4px;
+            background-color: var(--branco);
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+
+        /* PARTE 2: DESTAQUES */
+        .destaques {
+            padding: 140px 20px 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .destaques h1 {
+            font-size: 42px;
+            color: var(--azul-escuro);
+            margin-bottom: 20px;
+        }
+
+        .destaques p {
+            font-size: 22px;
+            max-width: 80px 0;
+            margin: 0 auto 40px auto;
+            color: #555;
+        }
+
+        .grid-destaques {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card-destaque {
+            background: var(--branco);
+            padding: 30px;
+            border-radius: 12px;
+            border-left: 6px solid var(--verde-sustentavel);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            text-align: left;
+        }
+
+        .card-destaque h3 {
+            font-size: 24px;
+            color: var(--azul-principal);
+            margin-bottom: 15px;
+        }
+
+        /* PARTE 3: PLANOS DE SERVIÇOS (4 CARDS) */
+        .servicos {
+            background-color: #EEF2F5;
+            padding: 80px 20px;
+        }
+
+        .servicos-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .servicos h2 {
+            font-size: 36px;
+            text-align: center;
+            color: var(--azul-escuro);
+            margin-bottom: 50px;
+        }
+
+        .grid-servicos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .card-plano {
+            background: var(--branco);
+            border: 2px solid #E0E0E0;
+            border-radius: 16px;
+            padding: 35px 25px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .card-plano:hover {
+            transform: translateY(-5px);
+            border-color: var(--azul-principal);
+        }
+
+        .card-plano.destacado {
+            border: 3px solid var(--verde-sustentavel);
+            position: relative;
+        }
+
+        .card-plano.destacado::top {
+            content: "Mais Vendido";
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--verde-sustentavel);
+            color: var(--branco);
+            padding: 4px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .card-plano h3 {
+            font-size: 26px;
+            color: var(--azul-principal);
+            margin-bottom: 15px;
+        }
+
+        .card-plano .preco {
+            font-size: 32px;
+            font-weight: bold;
+            color: var(--texto-escuro);
+            margin-bottom: 20px;
+        }
+
+        .card-plano ul {
+            list-style: none;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .card-plano ul li {
+            margin-bottom: 12px;
+            font-size: 17px;
+        }
+
+        .card-plano ul li::before {
+            content: "✓ ";
+            color: var(--verde-sustentavel);
+            font-weight: bold;
+        }
+
+        .btn-contratar {
+            background-color: var(--azul-principal);
+            color: var(--branco);
+            border: none;
+            padding: 14px 20px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+
+        .btn-contratar:hover {
+            background-color: var(--azul-escuro);
+        }
+
+        .card-plano.destacado .btn-contratar {
+            background-color: var(--verde-sustentavel);
+        }
+
+        .card-plano.destacado .btn-contratar:hover {
+            background-color: #1B5E20;
+        }
+
+        /* PARTE 4: CONTATOS E REDES SOCIAIS */
+        .footer {
+            background-color: var(--azul-escuro);
+            color: var(--branco);
+            padding: 60px 20px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 30px;
+        }
+
+        .footer h2 {
+            font-size: 32px;
+        }
+
+        .redes-links {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-social {
+            display: inline-flex;
+            align-items: center;
+            background-color: rgba(255,255,255,0.1);
+            color: var(--branco);
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 18px;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .btn-social:hover {
+            background-color: rgba(255,255,255,0.2);
+            transform: scale(1.05);
+        }
+
+        .btn-social.wpp {
+            background-color: #25D366;
+            color: #fff;
+        }
+
+        .btn-social.wpp:hover {
+            background-color: #128C7E;
+        }
+
+        .copy {
+            margin-top: 20px;
+            font-size: 16px;
+            color: #B0BEC5;
+        }
+
+        /* RESPONSIVIDADE (TELAS MENORES / CELULARES) */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 79px;
+                left: 0;
+                width: 100%;
+                background-color: var(--azul-principal);
+                padding: 30px;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+                text-align: center;
+                gap: 20px;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .destaques h1 {
+                font-size: 32px;
+            }
+
+            .destaques p {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PARTE 1: MENU COM LINKS -->
+    <header class="header">
+        <nav class="nav-container">
+            <a href="#" class="logo">Agro<span>Forte</span></a>
+            <button class="menu-toggle" id="mobile-menu" aria-label="Abrir Menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+            <ul class="nav-menu" id="nav-list">
+                <li><a href="#destaques" class="nav-link active">Destaques</a></li>
+                <li><a href="#servicos" class="nav-link">Planos e Serviços</a></li>
+                <li><a href="#contato" class="nav-link">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- PARTE 2: DESTAQUES -->
+    <section id="destaques" class="destaques">
+        <h1>Agro Forte e Sustentável</h1>
